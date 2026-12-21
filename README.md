@@ -1,22 +1,22 @@
-# Site Vetor Digital — Sites · Power BI · Sistemas Web
+# Site D3V Tech — Sites · Power BI · Sistemas Web
 
 Site estático (HTML + CSS + JS) com cena 3D em WebGL (Three.js), SEO técnico e Google Analytics 4 com consentimento (LGPD). Não precisa de build: basta publicar a pasta.
 
 ## Estrutura
 
 ```
-index.html                     Página principal (one-page com rolagem 3D)
-servicos/criacao-de-sites.html Página de SEO: criação de sites
-servicos/power-bi.html         Página de SEO: Power BI
-servicos/sistemas-web.html     Página de SEO: sistemas web
-politica-de-privacidade.html   LGPD (revisar com jurídico)
-404.html                       Página de erro
+index.html                                    Página principal (one-page com rolagem 3D)
+servicos/pages/criacao-de-sites.html          Página de SEO: criação de sites
+servicos/pages/power-bi.html                  Página de SEO: Power BI
+servicos/pages/sistemas-web.html              Página de SEO: sistemas web
+servicos/pages/politica-de-privacidade.html   LGPD (revisar com jurídico)
+404.html                                      Página de erro
 sitemap.xml · robots.txt · site.webmanifest
-assets/css/style.css           Estilos
-assets/js/analytics.js         GA4 + Consent Mode v2  ← ID do GA aqui
-assets/js/main.js              Menu, animações, abas B2B/B2C, formulário, eventos GA
-assets/js/scene.js             Cena 3D de partículas guiada pelo scroll
-assets/img/                    Favicon e imagens
+assets/css/style.css                          Estilos
+assets/js/analytics.js                        GA4 + Consent Mode v2  ← ID do GA aqui
+assets/js/main.js                             Menu, animações, abas B2B/B2C, formulário, eventos GA
+assets/js/scene.js                            Cena 3D de partículas guiada pelo scroll
+assets/img/                                   Favicon e imagens
 ```
 
 ## Como visualizar localmente
@@ -34,11 +34,8 @@ Ou use a extensão **Live Server** do VS Code (botão direito no index.html → 
 
 | O que | Onde |
 |---|---|
-| Nome da empresa (`Vetor Digital`) | Buscar e substituir em todos os arquivos |
-| Domínio (`https://www.seudominio.com.br`) | Todos os `.html`, `sitemap.xml`, `robots.txt` |
 | ID do GA4 (`G-XXXXXXXXXX`) | `assets/js/analytics.js` (único lugar) |
-| WhatsApp (`5500000000000`) e e-mail | Todos os `.html` (inclui `data-whatsapp` do formulário) |
-| CNPJ, LinkedIn, Instagram | Rodapés e JSON-LD do `index.html` |
+| CNPJ | Rodapés de todas as páginas e Política de Privacidade |
 | Verificação do Search Console | Descomentar a `<meta name="google-site-verification">` no `index.html` |
 | Imagem de compartilhamento | Criar `assets/img/og-image.jpg` (1200×630) |
 | Ícones | Criar `assets/img/apple-touch-icon.png` (180×180) e `assets/img/logo.png` |
@@ -100,4 +97,4 @@ Respeita `prefers-reduced-motion`, reduz partículas no celular e cai num fundo 
 
 ## Hospedagem sugerida
 
-Netlify, Vercel, Cloudflare Pages ou qualquer hospedagem comum (o `404.html` é reconhecido automaticamente pelas três primeiras). Ative HTTPS e redirecione `seudominio.com.br` → `www.seudominio.com.br` (ou o contrário, mantendo igual ao `canonical`).
+Netlify, Vercel, Cloudflare Pages ou qualquer hospedagem comum (o `404.html` é reconhecido automaticamente pelas três primeiras). Ative HTTPS e redirecione `www.d3v.tech` → `d3v.tech` (o endereço oficial, igual ao `canonical`).
