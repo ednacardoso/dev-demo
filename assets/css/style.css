@@ -770,7 +770,7 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
 /* ---------- Portfólio ---------- */
 .projects {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr));
   gap: 1.6rem;
 }
 .project {
