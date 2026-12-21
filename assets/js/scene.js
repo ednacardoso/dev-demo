@@ -6,7 +6,11 @@
    Cada <section data-scene="n" data-x="-1..1" data-dim="0..1" data-zoom="0..1">
    define forma, posição horizontal (quartos da tela), opacidade e mergulho da câmera.
    ========================================================= */
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+(() => {
+/* Script comum (não-módulo): funciona tanto no servidor quanto abrindo o
+   arquivo direto no navegador. O Three.js é carregado sob demanda. */
+const THREE_URL = 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+let THREE;
 
 const canvas = document.getElementById('scene');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -357,7 +361,7 @@ const vertexShader = /* glsl */ `
     float ff = smoothstep(d, d + 0.65, f);
 
     vec3 a; vec3 b; vec3 ca; vec3 cb; float sa; float sb; float da = 0.0; float db = 0.0;
-    // DNA: hélice ciano, pares de bases violeta, espiral de Fibonacci dourada
+    // DNA: hélice azul, pares de bases azul-gelo, espiral de Fibonacci prata
     vec3 dnaCol = mix(uC4b, uC4, smoothstep(0.6, 0.82, length(p4.xz)));
     dnaCol = mix(dnaCol, uC4c, step(p4.z, -1.1));
     float dnaSpin = step(-1.1, p4.z);
@@ -433,15 +437,15 @@ function init() {
     uPixelRatio: { value: dpr },
     uMotion: { value: reduceMotion ? 0 : 1 },
     uOpacity: { value: 1 },
-    uC0: { value: new THREE.Color('#7fe9ec') },
-    uC0b: { value: new THREE.Color('#ffc27a') },
-    uC1: { value: new THREE.Color('#5ce1e6') },
-    uC2: { value: new THREE.Color('#f2c94c') },
-    uC3: { value: new THREE.Color('#9b8cff') },
-    uC4: { value: new THREE.Color('#6fe3ff') },
-    uC4b: { value: new THREE.Color('#a99bff') },
-    uC4c: { value: new THREE.Color('#f2c94c') },
-    uC5: { value: new THREE.Color('#7cc8ff') },
+    uC0: { value: new THREE.Color('#7c9fe0') },
+    uC0b: { value: new THREE.Color('#dfe7f7') },
+    uC1: { value: new THREE.Color('#7c9fe0') },
+    uC2: { value: new THREE.Color('#c7d4ee') },
+    uC3: { value: new THREE.Color('#6385cb') },
+    uC4: { value: new THREE.Color('#7c9fe0') },
+    uC4b: { value: new THREE.Color('#c7d4ee') },
+    uC4c: { value: new THREE.Color('#e2e2e2') },
+    uC5: { value: new THREE.Color('#8fb0ea') },
     uDna: { value: 0 },
   };
 
@@ -612,12 +616,16 @@ function init() {
 
 /* ---------- Início ---------- */
 if (canvas && hasWebGL()) {
-  try {
-    init();
-  } catch (err) {
-    document.documentElement.classList.add('no-webgl');
-    console.warn('Cena 3D desativada:', err);
-  }
+  import(THREE_URL)
+    .then((mod) => {
+      THREE = mod;
+      init();
+    })
+    .catch((err) => {
+      document.documentElement.classList.add('no-webgl');
+      console.warn('Cena 3D desativada:', err);
+    });
 } else {
   document.documentElement.classList.add('no-webgl');
 }
+})();

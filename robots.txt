@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+# Sistemas internos (appFinanceiro, appFinancas e cópias) fora do Google
+Disallow: /appFinan
 
-Sitemap: https://d3v.tech/sitemap.xml
+Sitemap: https://d3vi.tech/sitemap.xml

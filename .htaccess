@@ -1,5 +1,5 @@
 # =========================================================
-# D3V Tech — configuração do servidor (Apache / cPanel)
+# D3Vi Tech — configuração do servidor (Apache / cPanel)
 # =========================================================
 
 # Página de erro personalizada
@@ -14,11 +14,11 @@ AddType application/manifest+json .webmanifest
   # Força HTTPS
   RewriteCond %{HTTPS} off
   RewriteCond %{HTTP:X-Forwarded-Proto} !https
-  RewriteRule ^ https://d3v.tech%{REQUEST_URI} [L,R=301]
+  RewriteRule ^ https://d3vi.tech%{REQUEST_URI} [L,R=301]
 
-  # www.d3v.tech -> d3v.tech (endereço oficial)
-  RewriteCond %{HTTP_HOST} ^www\.d3v\.tech$ [NC]
-  RewriteRule ^ https://d3v.tech%{REQUEST_URI} [L,R=301]
+  # www.d3vi.tech -> d3vi.tech (endereço oficial)
+  RewriteCond %{HTTP_HOST} ^www\.d3vi\.tech$ [NC]
+  RewriteRule ^ https://d3vi.tech%{REQUEST_URI} [L,R=301]
 </IfModule>
 
 # Compressão (site mais rápido)

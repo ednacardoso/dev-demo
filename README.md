@@ -1,4 +1,4 @@
-# Site D3V Tech — Sites · Power BI · Sistemas Web
+# Site D3Vi Tech — Sites · Power BI · Sistemas Web
 
 Site estático (HTML + CSS + JS) com cena 3D em WebGL (Three.js), SEO técnico e Google Analytics 4 com consentimento (LGPD). Não precisa de build: basta publicar a pasta.
 
@@ -9,6 +9,7 @@ index.html                                    Página principal (one-page com ro
 servicos/pages/criacao-de-sites.html          Página de SEO: criação de sites
 servicos/pages/power-bi.html                  Página de SEO: Power BI
 servicos/pages/sistemas-web.html              Página de SEO: sistemas web
+servicos/pages/portfolio.html                 Portfólio (cards dos projetos)
 servicos/pages/politica-de-privacidade.html   LGPD (revisar com jurídico)
 404.html                                      Página de erro
 sitemap.xml · robots.txt · site.webmanifest
@@ -35,14 +36,27 @@ Ou use a extensão **Live Server** do VS Code (botão direito no index.html → 
 | O que | Onde |
 |---|---|
 | ID do GA4 (`G-XXXXXXXXXX`) | `assets/js/analytics.js` (único lugar) |
-| CNPJ | Rodapés de todas as páginas e Política de Privacidade |
 | Verificação do Search Console | Descomentar a `<meta name="google-site-verification">` no `index.html` |
-| Imagem de compartilhamento | Criar `assets/img/og-image.jpg` (1200×630) |
-| Ícones | Criar `assets/img/apple-touch-icon.png` (180×180) e `assets/img/logo.png` |
 | Prazos e textos do FAQ | Conferir se refletem a realidade da empresa |
 | Política de privacidade | Revisar com jurídico e preencher o encarregado (DPO) |
 
 **Endereço físico / SEO local:** se a empresa atende uma cidade específica, adicione `address` e `geo` no JSON-LD do `index.html`, cite a cidade nos títulos/descrições e crie o **Perfil da Empresa no Google**.
+
+## Portfólio
+
+Em `servicos/pages/portfolio.html`, cada projeto é um bloco `<article class="project">` (há 3 de exemplo, com comentários). Para cada site:
+
+1. Troque o link `https://SEU-PROJETO-N.vercel.app` (aparece 2 vezes no bloco), o título, a frase e as tags.
+2. Salve um print da página inicial (1280×800) em `assets/img/portfolio/projeto-N.jpg` e descomente a linha `<img>`. Enquanto não houver imagem, aparece uma miniatura provisória.
+3. Para mais projetos, copie um bloco inteiro. Para menos, apague.
+
+Cliques nos projetos geram o evento `portfolio_click` no GA4.
+
+## Identidade visual
+
+- Cores da marca: azul `#314B7F`, grafite `#373435`, cinza-claro `#E2E2E2` (variáveis `--brand*` no CSS). Tons claros derivados do azul (`--accent*`) garantem leitura no fundo escuro.
+- Logo: símbolo SVG embutido em cada página (versão branca), fontes Bebas Neue e Barlow. `assets/img/logo.png` é a versão escura, para fundo claro.
+- `assets/img/og-image.jpg`: imagem que aparece ao compartilhar o link (WhatsApp, LinkedIn etc.).
 
 ## Formulário de contato
 
@@ -97,4 +111,4 @@ Respeita `prefers-reduced-motion`, reduz partículas no celular e cai num fundo 
 
 ## Hospedagem sugerida
 
-Netlify, Vercel, Cloudflare Pages ou qualquer hospedagem comum (o `404.html` é reconhecido automaticamente pelas três primeiras). Ative HTTPS e redirecione `www.d3v.tech` → `d3v.tech` (o endereço oficial, igual ao `canonical`).
+Netlify, Vercel, Cloudflare Pages ou qualquer hospedagem comum (o `404.html` é reconhecido automaticamente pelas três primeiras). Ative HTTPS e redirecione `www.d3vi.tech` → `d3vi.tech` (o endereço oficial, igual ao `canonical`).
